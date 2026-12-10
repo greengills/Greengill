@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GREENGILLINK | Art Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <header>
+        <!-- Left Hamburger Dropdown Menu -->
+        <div class="menu-wrapper">
+            <button class="hamburger-btn" id="menu-toggle" aria-label="Open menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="dropdown-content" id="menu-dropdown">
+                <button data-filter="portfolio" class="active">Portfolio</button>
+                <button data-filter="digital">Digital</button>
+                <button data-filter="traditional">Traditional</button>
+            </div>
+        </div>
+
+        <!-- Centered Brand Wordmark -->
+        <div class="brand">GREENGILLINK</div>
+
+        <!-- Right Circular Instagram Link -->
+        <a href="https://www.instagram.com/greengillink/" target="_blank" rel="noopener noreferrer" class="ig-link" aria-label="Greengillink Instagram">
+            <img src="assets/instagram.svg" alt="Instagram" width="28" height="28">
+        </a>
+    </header>
+
+    <!-- Private Artist Upload Dashboard (Hidden from visitors until password "Snail.shell" is entered) -->
+    <section id="admin-panel">
+        <div class="admin-header">
+            <h3>Artist Upload Dashboard</h3>
+            <button id="logout-btn" class="btn-danger">Log Out</button>
+        </div>
+        <form id="upload-form">
+            <div class="form-group">
+                <label for="art-title">Artwork Title</label>
+                <input type="text" id="art-title" required placeholder="e.g., Swamp Study 01">
+            </div>
+            <div class="form-group">
+                <label for="art-category">Category</label>
+                <select id="art-category" required>
+                    <option value="digital">Digital</option>
+                    <option value="traditional">Traditional</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="art-file">Select Image</label>
+                <input type="file" id="art-file" accept="image/*" required>
+            </div>
+            <button type="submit" class="btn-primary" id="upload-submit">Upload Artwork</button>
+            <p id="upload-status"></p>
+        </form>
+    </section>
+
+    <main>
+        <h2 class="section-header" id="gallery-heading">Portfolio</h2>
+        <div class="gallery-grid" id="gallery-grid"></div>
+    </main>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox" aria-hidden="true">
+        <button id="lightbox-close" class="lightbox-close" aria-label="Close lightbox">&times;</button>
+        <div class="lightbox-content">
+            <img id="lightbox-img" src="" alt="">
+            <div class="lightbox-caption">
+                <h3 id="lightbox-title"></h3>
+                <span id="lightbox-category"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Artist Login Password Modal -->
+    <div id="login-modal" class="modal" aria-hidden="true">
+        <div class="modal-box">
+            <h3>Artist Login</h3>
+            <p>Enter artist password to unlock upload and edit controls.</p>
+            <form id="login-form">
+                <input type="password" id="artist-password" placeholder="Password" required autocomplete="current-password">
+                <p id="login-error" class="error-text"></p>
+                <div class="modal-actions">
+                    <button type="button" id="login-cancel" class="btn-secondary">Cancel</button>
+                    <button type="submit" class="btn-primary">Unlock</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 GREENGILLINK</p>
+        <button id="owner-login-btn">Artist Login</button>
+    </footer>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>

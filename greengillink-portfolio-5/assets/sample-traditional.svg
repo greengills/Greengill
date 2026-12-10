@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <rect width="800" height="800" fill="#f7f4eb"/>
+  <circle cx="400" cy="380" r="210" fill="none" stroke="#6d9654" stroke-width="14"/>
+  <path d="M400 380 m0 -140 a140 140 0 1 1 -100 40 a95 95 0 1 0 70 -25 a50 50 0 1 1 -35 15" fill="none" stroke="#4f703b" stroke-width="12" stroke-linecap="round"/>
+  <text x="400" y="690" text-anchor="middle" font-family="sans-serif" font-size="34" font-weight="bold" fill="#4f703b">TRADITIONAL INK PLACEHOLDER</text>
+</svg>

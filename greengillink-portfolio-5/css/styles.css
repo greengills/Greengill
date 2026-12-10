@@ -1,0 +1,428 @@
+
+:root {
+    --bg-color: #ffffff;
+    --surface-color: #f8faf8;
+    --text-color: #1f291e;
+    --brand-green: #6d9654;
+    --brand-green-dark: #4f703b;
+    --border-color: #d4e0ce;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.5;
+}
+
+/* Header Matching Mockup */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 0.75rem 1.5rem;
+    min-height: 82px;
+    background-color: #ffffff;
+    background-image:
+        radial-gradient(#29ff00 1.25px, transparent 1.25px),
+        radial-gradient(#00e1ff 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(72, 255, 0, 0.45) 0%, rgba(160, 255, 110, 0.2) 55%, rgba(255, 255, 255, 0.95) 100%);
+    background-size: 4px 4px, 6px 6px, 100% 100%;
+    background-position: 0 0, 2px 2px, 0 0;
+    border-bottom: 2px dotted #6d9654;
+}
+
+/* Left Hamburger Menu */
+.menu-wrapper {
+    position: relative;
+    justify-self: start;
+}
+
+.hamburger-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: transform 0.15s ease;
+}
+
+.hamburger-btn:hover {
+    transform: scale(1.06);
+}
+
+.hamburger-btn span {
+    display: block;
+    width: 34px;
+    height: 6px;
+    background-color: var(--brand-green);
+    border-radius: 1px;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: calc(100% + 12px);
+    background-color: #ffffff;
+    min-width: 180px;
+    border: 2px solid var(--brand-green);
+    box-shadow: 4px 4px 0px rgba(109, 150, 84, 0.25);
+    z-index: 200;
+}
+
+.dropdown-content.show {
+    display: block;
+}
+
+.dropdown-content button {
+    width: 100%;
+    padding: 0.85rem 1.1rem;
+    text-align: left;
+    background: none;
+    border: none;
+    border-bottom: 1px solid #eef3eb;
+    color: var(--text-color);
+    cursor: pointer;
+    font-family: 'Anton', sans-serif;
+    font-size: 1.15rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.dropdown-content button:last-child {
+    border-bottom: none;
+}
+
+.dropdown-content button:hover,
+.dropdown-content button.active {
+    background-color: #eef7e8;
+    color: var(--brand-green-dark);
+}
+
+/* Center Tall Brand Title */
+.brand {
+    justify-self: center;
+    font-family: 'Anton', Impact, sans-serif;
+    font-size: clamp(2.1rem, 4.5vw, 3.1rem);
+    color: var(--brand-green);
+    letter-spacing: -0.5px;
+    line-height: 1;
+    text-transform: uppercase;
+    user-select: none;
+    text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.8);
+}
+
+/* Right Circular Instagram Link */
+.ig-link {
+    justify-self: end;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    color: var(--brand-green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    transition: transform 0.15s ease;
+}
+
+.ig-link:hover {
+    transform: scale(1.07);
+}
+
+/* Admin Upload Panel */
+#admin-panel {
+    display: none;
+    max-width: 600px;
+    margin: 2rem auto;
+    padding: 1.5rem;
+    background-color: var(--surface-color);
+    border: 2px solid var(--brand-green);
+    border-radius: 6px;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+#admin-panel h3 {
+    font-family: 'Anton', sans-serif;
+    letter-spacing: 0.5px;
+    color: var(--brand-green-dark);
+    font-size: 1.4rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 0.6rem;
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    border-radius: 4px;
+}
+
+#upload-status {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--brand-green-dark);
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--brand-green);
+    color: #ffffff;
+    font-weight: 600;
+    border: none;
+    padding: 0.65rem 1.25rem;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background-color: var(--brand-green-dark);
+}
+
+.btn-secondary {
+    background-color: #e5ebe2;
+    color: var(--text-color);
+    font-weight: 600;
+    border: none;
+    padding: 0.65rem 1.25rem;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-danger {
+    background-color: #dc2626;
+    color: #ffffff;
+    border: none;
+    padding: 0.35rem 0.7rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+/* Main Gallery Area */
+main {
+    max-width: 1200px;
+    margin: 2.5rem auto;
+    padding: 0 1.5rem;
+}
+
+.section-header {
+    font-family: 'Anton', sans-serif;
+    color: var(--brand-green);
+    font-size: 1.75rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.75rem;
+}
+
+.art-card {
+    background-color: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+}
+
+.art-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(109, 150, 84, 0.14);
+}
+
+.art-card img {
+    width: 100%;
+    height: 310px;
+    object-fit: cover;
+    display: block;
+    background-color: #f4f7f2;
+}
+
+.art-info {
+    padding: 0.9rem 1rem;
+}
+
+.art-title {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--text-color);
+}
+
+.art-category {
+    font-size: 0.78rem;
+    color: var(--brand-green);
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-top: 0.15rem;
+}
+
+.card-actions {
+    margin-top: 0.65rem;
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* Lightbox */
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 22, 14, 0.9);
+    z-index: 500;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.lightbox.open {
+    display: flex;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.75rem;
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 2.5rem;
+    cursor: pointer;
+}
+
+.lightbox-content {
+    max-width: 90vw;
+    max-height: 88vh;
+    text-align: center;
+}
+
+.lightbox-content img {
+    max-width: 100%;
+    max-height: 75vh;
+    border-radius: 4px;
+    border: 2px solid var(--brand-green);
+}
+
+.lightbox-caption {
+    color: #ffffff;
+    margin-top: 0.75rem;
+}
+
+.lightbox-caption span {
+    color: #9ce079;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+/* Login Modal */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 600;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.modal.open {
+    display: flex;
+}
+
+.modal-box {
+    background: #ffffff;
+    border: 2px solid var(--brand-green);
+    border-radius: 6px;
+    padding: 1.75rem;
+    width: 100%;
+    max-width: 380px;
+}
+
+.modal-box h3 {
+    font-family: 'Anton', sans-serif;
+    color: var(--brand-green-dark);
+    font-size: 1.5rem;
+    margin-bottom: 0.4rem;
+}
+
+.modal-box p {
+    font-size: 0.9rem;
+    color: #4b5948;
+    margin-bottom: 1rem;
+}
+
+.modal-box input {
+    width: 100%;
+    padding: 0.65rem;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    margin-bottom: 0.5rem;
+}
+
+.error-text {
+    color: #dc2626 !important;
+    font-size: 0.85rem !important;
+    min-height: 1.2rem;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 4rem 1rem 2rem;
+    color: #8a9985;
+    font-size: 0.85rem;
+}
+
+#owner-login-btn {
+    background: none;
+    border: none;
+    color: #9aab95;
+    cursor: pointer;
+    text-decoration: underline;
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+}
